@@ -343,5 +343,144 @@ main {
     margin: 0;}
 
 @media (max-width: 768px) {
-    #about-studio { min-height: 220px; }
+    #about-studio {
+        overflow: hidden;
+        padding: 30px 16px 16px;
+    }
+
+    #green_left,
+    #green_right {
+        top: -320px;
+    }
+
+    #green_left {
+        left: -420px;
+    }
+
+    #green_right {
+        right: -420px;
+    }
+
+    #green_left img,
+    #green_right img {
+        width: clamp(700px, 110vw, 900px);
+    }
+
+    .about-banner {
+        max-width: 100%;
+        padding: 10px clamp(16px, 5vw, 32px);
+        box-sizing: border-box;
+    }
+
+    #about_the_studio {
+        font-size: clamp(28px, 8vw, 48px);
+        white-space: normal;
+    }
+
+    #studio_description_section {
+        padding: 24px clamp(18px, 5vw, 32px);
+    }
+
+    .description-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+    }
+
+    .text-column,
+    .logo-column {
+        flex: 0 1 auto;
+        width: 100%;
+        max-width: none;
+    }
+
+    .firm_name h4 {
+        font-size: clamp(36px, 10vw, 56px);
+        line-height: 1.05;
+        margin-bottom: 12px;
+    }
+
+    .text-column p {
+        font-size: clamp(17px, 4.5vw, 20px);
+        line-height: 1.5;
+        text-align: left;
+    }
+
+    .logo-column {
+        justify-content: center;
+    }
+
+    .side-logo {
+        width: min(100%, 560px);
+    }
+
+    #vision_mission_section {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        gap: 32px;
+        padding: clamp(56px, 12vw, 80px) clamp(20px, 6vw, 40px);
+    }
+
+    .vision-mask,
+    .mission-mask {
+        grid-column: 1;
+        grid-row: auto;
+        min-width: 0;
+    }
+
+    .vision-block,
+    .mission-block {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    #vm_logo_top,
+    #vm_logo_bottom {
+        width: clamp(600px, 150vw, 950px);
+    }
+
+    #vm_logo_top {
+        top: -400px;
+        left: -380px;
+    }
+
+    #vm_logo_bottom {
+        right: -380px;
+        bottom: -400px;
+    }
+
+    .vm-block h4 {
+        font-size: clamp(36px, 9vw, 48px);
+        margin-bottom: 8px;
+    }
+
+    .vm-block p {
+        font-size: clamp(16px, 4.5vw, 20px);
+        line-height: 1.5;
+    }
+
+    #location_section {
+        min-height: 240px;
+        padding: 48px 16px;
+    }
+
+    .location-stroke-bg {
+        width: 160%;
+        height: 130%;
+    }
+
+    .location-box {
+        width: min(100%, 560px);
+        padding: 22px clamp(16px, 6vw, 40px);
+    }
+
+    #location_title {
+        font-size: clamp(38px, 10vw, 54px);
+    }
+
+    #location_address {
+        font-size: clamp(14px, 4vw, 18px);
+        letter-spacing: clamp(1px, 0.4vw, 2px);
+        line-height: 1.4;
+    }
 }

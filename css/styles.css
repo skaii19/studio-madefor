@@ -101,6 +101,79 @@ li a:hover {
     color: #f8f5ef;
 }
 
+@media (max-width: 850px) and (min-width: 801px) {
+    header {
+        height: 100px;
+    }
+
+    #nav_logo {
+        height: 100px;
+    }
+
+    #nav_logo img {
+        height: 100px;
+    }
+
+    #nav_links {
+        padding-top: 20px;
+    }
+}
+
+@media (max-width: 800px) {
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: auto;
+        min-height: 0;
+        padding: 0 8px 0 0;
+        overflow: visible;
+    }
+
+    #nav_logo {
+        float: none;
+        height: auto;
+        flex: 0 0 auto;
+    }
+
+    #nav_logo a {
+        display: block;
+    }
+
+    #nav_logo img {
+        width: auto;
+        height: clamp(42px, 10vw, 68px);
+    }
+
+    #nav_links {
+        float: none;
+        padding: 0;
+        font-size: clamp(10px, 2.4vw, 16px);
+    }
+
+    #nav_links ul {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: clamp(0px, 0.6vw, 6px);
+    }
+
+    #nav_links li {
+        float: none;
+    }
+
+    #nav_links a.button {
+        padding: 8px clamp(4px, 1.5vw, 12px);
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 280px) {
+    #nav_links {
+        display: none;
+    }
+}
+
 h1 {
     font-family: "Anaktoria";
     font-size: 46px;
