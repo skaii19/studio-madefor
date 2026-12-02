@@ -1,3 +1,7 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -158,6 +162,7 @@ body {
 #title_content {
     position: relative;
     z-index: 1;
+    padding: 0 clamp(20px, 5vw, 100px);
 }
 
 #title #quote {
@@ -167,16 +172,17 @@ body {
 
 #made-for {
     background-color: #f1e6d9;
-    height: 500px;
+    height: min-content;
     display: flex;
     align-items: center;
 }
 
 .line {
-    height: 2px;
+    /* height: 2px; */
+    height: clamp(0.1px, 0.2vw, 2px);
     background-color: #000;
     width: 70%;
-    margin: 20px auto;
+    margin: clamp(10px, 1vw, 20px) auto;
 }
 
 #made-for_text {
@@ -186,7 +192,11 @@ body {
     align-items: center;
     width: 35%;
     height: 100%;
-    min-width: 286px;
+
+}
+
+#made-for_text h1 {
+    font-size: clamp(10px, 3vw, 46px);
 }
 
 #content_list {
@@ -194,21 +204,26 @@ body {
     width: 70%;
 }
 
-
-/*PLACEHOLDER*/
 #made-for_img {
     flex: 1;
     min-width: 0;
     height: 100%;
     margin: 0;
     max-height: none;
-    object-fit: cover;
     display: block;
+}
+
+#made-for_img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 #content_list li {
     float: none;
-    font-size: 18px;
+    /* font-size: 18px; */
+    font-size: clamp(4px, 1.2vw, 18px);
 }
 
 #pana-panahon {
@@ -221,6 +236,7 @@ body {
     margin: 0 auto;
     padding-top: 30px;
     overflow: visible;
+    font-size: clamp(14px, 2vw, 16px);
 }
 
 #content3 {
@@ -243,7 +259,7 @@ p {
 
 #h2_light_bg {
     font-family: "Anaktoria";
-    font-size: 46px;
+    font-size: clamp(28px, 6vw, 46px);
     color: #fff;
     text-align: center;
     padding-bottom:25px;
@@ -263,19 +279,23 @@ h3 {
     text-align: center;
 }
 
+#content2 h3 {
+    font-size: clamp(20px, 4vw, 30px);
+}
+
 #asset1 {
-    width: 550px;
-    margin-left: -275px;
-    margin-right: -75px;
+    width: clamp(140px, 50vw, 550px);
+    margin-left: clamp(-275px, -25vw, -70px);
+    margin-right: clamp(-75px, -10vw, -75px);
     margin-top: -125px;
     float: left;
     overflow: hidden;
 }
 
 #asset2 {
-    width: 550px;
-    margin-right: -275px;
-    margin-left: -75px;
+    width: clamp(140px, 50vw, 550px);
+    margin-right: clamp(-275px, -25vw, -70px);
+    margin-left: clamp(-75px, -10vw, -75px);
     margin-top: -125px;
     float: right;
     overflow: hidden;
@@ -314,8 +334,14 @@ h3 {
 }
 
 .text_left, .text_right {
-    font-size: 20px;
+    font-size: clamp(14px, 2.6vw, 20px);
     padding: 5%
+}
+
+.big_left h2,
+.big_right h2,
+#idk h2 {
+    font-size: clamp(20px, 3.2vw, 25px);
 }
 
 .big_left{
@@ -340,40 +366,125 @@ h3 {
     min-height: 155px;
 }
 
+@media (max-width: 768px) {
+    #pana-panahon {
+        position: relative;
+        overflow: hidden;
+    }
+
+    #asset1,
+    #asset2 {
+        width: clamp(260px, 80vw, 400px);
+        position: absolute;
+        top: clamp(-50px, calc(150px - 40vw), 20px);
+        z-index: 0;
+        margin: 0;
+        float: none;
+    }
+
+    #asset1 {
+        left: clamp(-40px, -8vw, -20px);
+        transform: translateX(-50%);
+    }
+
+    #asset2 {
+        right: clamp(-40px, -8vw, -20px);
+        transform: translateX(50%);
+    }
+
+    #content2 {
+        position: relative;
+        z-index: 1;
+    }
+
+    #weather,
+    #human,
+    #space,
+    #brand {
+        grid-template-columns: 1fr;
+    }
+
+    .big_left,
+    .big_right {
+        grid-row: 1;
+        padding-top: clamp(12px, 2.5vw, 20px);
+    }
+
+    .text_left,
+    .text_right {
+        grid-row: 2;
+    }
+
+    .big_left,
+    .text_left {
+        border-right: 0;
+    }
+}
+
 footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: flex;
+    align-items: center;
     justify-content: center;
     text-align: center;
     background-color: #321b14;
+    min-height: clamp(10px, 20vw, 200px);
+    padding: 32px 24px 10px;
+    box-sizing: border-box;
 }
 
 #footer_div {
+    position: relative;
+    z-index: 1;
     display: flex;
+    margin: 10px;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 30px;
-    margin-top: 50px;
-    padding-left: 40px;
+    max-width: 100%;
+}
+
+#footer_left,
+#footer_right {
+    position: absolute;
+    top: 50%;
+    width: min(460px, 40vw);
+    height: 100%;
+    overflow: hidden;
+    transform: translateY(-50%);
+    pointer-events: none;
 }
 
 #footer_left {
-    width: 300px;
-    overflow: hidden;
-    margin-left: -600px;
-    margin-top: -100px;
-    margin-bottom: -50px;
-    margin-right: -65px;
-    float: left;
+    left: clamp(0px, calc(12vw - 110px), 180px);
 }
 
 #footer_right {
-    width: 300px;
-    overflow: hidden;
-    margin-right: -550px;
-    margin-left: -65px;
-    margin-top: -100px;
-    margin-bottom: -50px;
-    float: right;
+    right: clamp(0px, calc(12vw - 110px), 180px);
+}
+
+@media (max-width: 800px) {
+    #footer_left {
+        left: -10vw;
+    }
+
+    #footer_right {
+        right: -10vw;
+    }
+}
+
+#footer_left img,
+#footer_right img {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    display: block;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    height: auto;
+    transform: translateY(-50%);
 }
 
 #footer_text, #footer_name, #est {
@@ -381,15 +492,20 @@ footer {
 }
 
 #footer_name {
-    font-size: 22px;
+    /* font-size: 22px; */
+    font-size: clamp(10px, 3.5vw, 22px);
+    line-height: 1.2;
 }
 
 #footer_text {
-    font-size: 20px;
+    /* font-size: 20px; */
+    font-size: clamp(8px, 3.5vw, 20px);
+    max-width: 100%;
 }
 
 #est {
-    font-size: 12px;
+    /* font-size: 12px; */
+    font-size: clamp(6px, 2vw, 12px);
 }
 
 @keyframes SlideIn {
