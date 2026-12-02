@@ -345,20 +345,18 @@ main {
 @media (max-width: 768px) {
     #about-studio {
         overflow: hidden;
-        padding: 30px 16px 16px;
-    }
-
-    #green_left,
-    #green_right {
-        top: -320px;
+        min-height: clamp(120px, 22vw, 170px);
+        padding: 18px 16px 8px;
     }
 
     #green_left {
         left: -420px;
+        top: -320px;
     }
 
     #green_right {
         right: -420px;
+        top: -260px;
     }
 
     #green_left img,
@@ -368,7 +366,7 @@ main {
 
     .about-banner {
         max-width: 100%;
-        padding: 10px clamp(16px, 5vw, 32px);
+        padding: clamp(6px, 1.5vw, 10px) clamp(16px, 5vw, 32px);
         box-sizing: border-box;
     }
 
