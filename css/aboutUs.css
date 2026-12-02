@@ -35,7 +35,7 @@ main {
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    position: relative; 
+    position: relative; /* Allows absolute positioning*/
     overflow: hidden;
 }
 
@@ -65,7 +65,7 @@ main {
     font-weight: 300;
     line-height: normal;
     margin: 0;
-    white-space: nowrap;
+    white-space: nowrap;/* Keeps "About The Studio" strictly on 1 line */
 }
 #green_left {
     position: absolute;
@@ -93,14 +93,14 @@ main {
     height: auto;
     display: block;
 }
-
+/* The Green Box around the text */
 .about-banner {
     display: inline-flex;   
-    padding: 10px;       
+    padding: 10px;       /* Shrinks the box to fit around the text */
     background-color: #B2B17D;     
     padding:clamp(10px, 2vw, 20px) clamp(25px, 9vw, 150px);     
     position: relative;
-    z-index: 2;       
+    z-index: 2;        /* Keeps banner text on top of decorative background graphics */
 }
 
 #studio_description_section {
@@ -290,6 +290,14 @@ main {
     height: 100%;
     pointer-events: none;
     z-index: 1;
+}
+
+.location-stroke-bg {
+    transform: scale(1.15);
+}
+
+.location-stroke-flip {
+    transform: rotate(180deg) scale(1.15);
 }
 
 .location-stroke-bg img {
